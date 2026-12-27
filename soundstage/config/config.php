@@ -57,7 +57,7 @@ define('DB_CHARSET', 'utf8mb4');
 // Si se usara http://localhost/soundstage/, bastaría con cambiarlo a
 // '/soundstage' y todos los enlaces seguirían funcionando.
 // ---------------------------------------------------------------------
-define('BASE_URL', '/Miguel%20Jared%20Giron%20Reyes/soundstage/');
+define('BASE_URL', '/Miguel%20Jared%20Giron%20Reyes/IAW/soundstage/');
 
 // ---------------------------------------------------------------------
 // Zona horaria
