@@ -1,0 +1,5 @@
+# Solo se sirven imagenes; cualquier otro archivo queda denegado.
+Require all denied
+<FilesMatch "\.(jpe?g|png|webp)$">
+    Require all granted
+</FilesMatch>

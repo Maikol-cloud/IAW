@@ -1,0 +1,75 @@
+/* =====================================================================
+   SOUNDSTAGE - Estilos del módulo de inscripciones
+   Se carga después de style.css y conciertos.css (reutiliza sus variables).
+   ===================================================================== */
+
+.pequeno { font-size: .85rem; }
+.titulo-seccion { margin: 2rem 0 .8rem; font-size: 1.2rem; color: var(--acento); }
+
+/* ---------- Bloque de inscripción en el detalle ---------- */
+.caja-inscripcion {
+    margin-top: 1.6rem;
+    padding: 1.1rem 1.2rem;
+    background: var(--superficie-2);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--acento);
+    border-radius: 12px;
+}
+.caja-inscripcion h2 { margin-top: 0; }
+.caja-inscripcion p { margin-top: 0; }
+.caja-inscripcion form { margin: 0; }
+
+/* ---------- Mis inscripciones (filas) ---------- */
+.lista-insc { display: flex; flex-direction: column; gap: .9rem; }
+.fila-insc {
+    display: grid;
+    grid-template-columns: 84px 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: .8rem;
+}
+/* Miniatura de la inscripción: reutiliza render_visual_concierto() (imagen real o degradado). */
+.fila-visual { width: 100%; height: 84px; border-radius: 10px; overflow: hidden; }
+.fila-visual .concierto-visual { aspect-ratio: auto; height: 100%; padding: 0; }
+.fila-visual .visual-genero { display: none; }
+.fila-visual .visual-nota svg { width: 30px; height: 30px; }
+.datos-linea .icono { color: var(--acento); }
+.datos-linea .sep { margin: 0 .3rem; opacity: .5; }
+.fila-info h3 { margin: 0; font-size: 1.05rem; }
+.fila-info h3 a { color: var(--texto); }
+.fila-info h3 a:hover { color: var(--acento); text-decoration: none; }
+.fila-info .banda { margin: .1rem 0 .3rem; }
+.fila-info p { margin: 0 0 .2rem; }
+.datos-linea { color: var(--texto-suave); font-size: .9rem; }
+.fila-acciones { display: flex; flex-direction: column; gap: .5rem; align-items: stretch; }
+.fila-acciones form { margin: 0; }
+
+/* ---------- Vista del organizador: estadísticas y tabla ---------- */
+.estadisticas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.2rem 0 1rem; }
+.estadistica {
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+}
+.estadistica strong { display: block; font-size: 2rem; color: var(--acento); line-height: 1.1; }
+.estadistica span { color: var(--texto-suave); font-size: .85rem; }
+
+.tabla-envoltorio { overflow-x: auto; border: 1px solid var(--borde); border-radius: 12px; }
+.tabla { width: 100%; border-collapse: collapse; background: var(--superficie); }
+.tabla th, .tabla td { padding: .7rem .9rem; text-align: left; border-bottom: 1px solid var(--borde); }
+.tabla th { background: var(--superficie-2); color: var(--acento); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+.tabla tr:last-child td { border-bottom: none; }
+.tabla tbody tr:hover { background: var(--superficie-2); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+    .fila-insc { grid-template-columns: 1fr; }
+    .fila-visual { height: 56px; }
+    .fila-acciones { flex-direction: row; }
+    .estadisticas { grid-template-columns: 1fr; }
+}

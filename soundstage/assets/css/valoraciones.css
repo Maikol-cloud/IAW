@@ -1,0 +1,117 @@
+/* =====================================================================
+   SOUNDSTAGE - Estilos del módulo de valoraciones
+   Se carga después de style.css, conciertos.css e inscripciones.css.
+   Incluye: estrellas (solo lectura y selector), resumen con media,
+   reparto por estrellas y tarjetas de valoración.
+   ===================================================================== */
+
+/* ---------- Estrellas de solo lectura ----------
+   Se dibujan 5 "★" con un degradado dorado que llega hasta (valor/5) y
+   gris el resto; el degradado se recorta al texto. --valor lo pone PHP. */
+.estrellas {
+    --relleno: calc(var(--valor, 0) / 5 * 100%);
+    display: inline-block;
+    font-size: 1.15rem;
+    letter-spacing: .12em;
+    line-height: 1;
+    vertical-align: middle;
+    background: linear-gradient(90deg, var(--estrella) var(--relleno), var(--superficie-3) var(--relleno));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+.media-texto { color: var(--texto-suave); font-size: .9rem; }
+.media-texto strong { color: var(--acento-claro); }
+.sin-valoraciones { color: var(--texto-suave); font-size: .88rem; font-style: italic; }
+.tarjeta-valoracion { margin: 0 0 .7rem; min-height: 1.4rem; }
+
+/* ---------- Selector de estrellas del formulario (sin JavaScript) ----------
+   Los radios están en orden 5..1 y row-reverse los muestra de 1 a 5.
+   "input:checked ~ label" ilumina la elegida y las que van antes. */
+.selector-estrellas { border: none; padding: 0; margin: 0 0 1.1rem; }
+.selector-estrellas legend { font-weight: 600; font-size: .92rem; margin-bottom: .3rem; padding: 0; }
+.estrellas-input { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; gap: .15rem; }
+.estrellas-input input {
+    /* Oculto visualmente pero accesible por teclado y válido para "required". */
+    position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none;
+}
+.estrellas-input label { font-size: 2.6rem; line-height: 1; color: var(--superficie-3); cursor: pointer; transition: color .1s, transform .1s; }
+.estrellas-input label:hover, .estrellas-input label:hover ~ label,
+.estrellas-input input:checked ~ label { color: var(--estrella); }
+.estrellas-input label:hover { transform: scale(1.12); }
+.estrellas-input input:focus-visible + label { outline: 2px solid var(--acento-claro); outline-offset: 3px; border-radius: 6px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Resumen con media y reparto ---------- */
+.resumen-valoraciones {
+    display: grid;
+    grid-template-columns: minmax(170px, 220px) 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1.4rem;
+}
+.resumen-compacto { grid-template-columns: 1fr; padding: .9rem 1.2rem; }
+.media-grande { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; }
+.media-grande strong { font-size: 3rem; line-height: 1; color: var(--acento); }
+.media-grande .estrellas { font-size: 1.5rem; }
+
+.distribucion { display: flex; flex-direction: column; gap: .35rem; }
+.dist-fila { display: grid; grid-template-columns: 2.6rem 1fr 2rem; gap: .6rem; align-items: center; font-size: .85rem; }
+.dist-fila .barra { margin: 0; height: 9px; }
+.dist-fila .barra span { background: var(--estrella); }
+.dist-etiqueta { color: var(--texto-suave); }
+.dist-numero { text-align: right; color: var(--texto-suave); }
+
+/* ---------- Bloque "valorar" ---------- */
+.caja-valorar {
+    background: var(--superficie-2);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--acento);
+    border-radius: 12px;
+    padding: .9rem 1.2rem;
+    margin-bottom: 1.4rem;
+}
+.caja-valorar p { margin: 0 0 .6rem; }
+.caja-valorar > :last-child { margin-bottom: 0; }
+
+/* ---------- Tarjetas de valoración ---------- */
+.lista-valoraciones { display: flex; flex-direction: column; gap: 1rem; }
+.valoracion {
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+}
+.valoracion-propia { border-color: var(--acento); }
+.valoracion-cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; align-items: flex-start; }
+.valoracion-cabecera h3 { margin: 0; font-size: 1.05rem; }
+.valoracion-cabecera h3 a { color: var(--texto); }
+.valoracion-cabecera h3 a:hover { color: var(--acento); text-decoration: none; }
+.valoracion-cabecera p { margin: .1rem 0 0; }
+.valoracion-nota { display: flex; align-items: center; gap: .5rem; }
+.valoracion-nota strong { color: var(--acento-claro); }
+.valoracion-texto { margin: .7rem 0; overflow-wrap: anywhere; }
+.valoracion-pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; margin-top: .4rem; }
+.valoracion-acciones { display: flex; gap: .5rem; align-items: center; }
+.valoracion-acciones form { margin: 0; }
+
+/* ---------- Pendientes de valorar ---------- */
+.lista-pendientes { display: flex; flex-direction: column; gap: .7rem; }
+.pendiente {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem;
+    background: var(--superficie); border: 1px dashed var(--acento); border-radius: 12px; padding: .8rem 1.1rem;
+}
+.pendiente h3 { margin: 0; font-size: 1.02rem; }
+.pendiente h3 a { color: var(--texto); }
+.pendiente p { margin: .1rem 0 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+    .resumen-valoraciones { grid-template-columns: 1fr; }
+    .estrellas-input label { font-size: 2.2rem; }
+}

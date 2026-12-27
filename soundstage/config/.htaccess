@@ -1,0 +1,3 @@
+# Impide abrir estos archivos desde el navegador (solo se cargan con require).
+# Sintaxis de Apache 2.4 (la que incluye Laragon).
+Require all denied

@@ -1,0 +1,197 @@
+/* =====================================================================
+   SOUNDSTAGE - Estilos del módulo de conciertos
+   Se carga después de style.css y reutiliza sus variables.
+
+   Contenido:
+     1. Encabezado de página y filtros
+     2. Rejilla y tarjetas de concierto (con imagen)
+     3. Imagen del concierto y degradado alternativo por género
+     4. Etiquetas y barra de aforo
+     5. Estado vacío y paginación
+     6. Ficha de detalle
+     7. Formulario de concierto (incluida la subida de imagen)
+     8. Responsive
+   ===================================================================== */
+
+/* ---------- 1. ENCABEZADO DE PÁGINA Y FILTROS ---------- */
+.encabezado-pagina { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.2rem; }
+.encabezado-pagina h1 { margin-bottom: .2rem; }
+.encabezado-pagina .subtitulo { margin-bottom: 0; }
+
+.filtros {
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-grande);
+    padding: 1.1rem 1.2rem;
+    margin-bottom: 1.8rem;
+    box-shadow: var(--sombra);
+}
+.filtros-principal {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr auto;
+    gap: .8rem 1rem;
+    align-items: end;
+}
+.filtros .campo { margin-bottom: 0; }
+.filtros-botones { display: flex; gap: .5rem; }
+
+/* "Más filtros": desplegable nativo <details>, sin JavaScript. */
+.filtros-avanzados { margin-top: 1rem; border-top: 1px dashed var(--borde); padding-top: .9rem; }
+.filtros-avanzados summary {
+    cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: .45rem;
+    color: var(--acento-claro); font-weight: 600; font-size: .92rem;
+}
+.filtros-avanzados summary::-webkit-details-marker { display: none; }
+.filtros-avanzados summary:hover { color: var(--magenta-claro); }
+.filtros-rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .8rem 1rem; margin: 1rem 0 .8rem; }
+.casilla { display: inline-flex; align-items: center; gap: .55rem; cursor: pointer; font-size: .92rem; }
+.casilla input { accent-color: var(--acento); width: 1.05rem; height: 1.05rem; }
+
+/* ---------- 2. REJILLA Y TARJETAS ---------- */
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+
+.tarjeta-concierto {
+    position: relative;                 /* para colocar el chip de precio encima de la imagen */
+    background: var(--superficie);
+    border: 1px solid var(--borde-suave);
+    border-radius: var(--radio-grande);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.tarjeta-concierto:hover { transform: translateY(-4px); border-color: rgba(155, 134, 243, .6); box-shadow: var(--brillo); }
+.tarjeta-enlace { display: block; }
+.tarjeta-enlace:hover { text-decoration: none; }
+.tarjeta-cuerpo { padding: 1rem 1.15rem 1.2rem; display: flex; flex-direction: column; flex: 1; }
+.tarjeta-cuerpo h3 { font-size: 1.12rem; margin-bottom: .15rem; }
+.tarjeta-cuerpo h3 a { color: var(--texto); }
+.tarjeta-cuerpo h3 a:hover { color: var(--acento-claro); text-decoration: none; }
+.banda { color: var(--magenta-claro); font-weight: 600; margin: 0 0 .65rem; }
+.banda-grande { font-size: 1.3rem; }
+.datos { list-style: none; margin: 0 0 .7rem; padding: 0; font-size: .9rem; color: var(--texto-suave); display: grid; gap: .25rem; }
+.datos li { display: flex; align-items: center; gap: .5rem; }
+.datos .icono { color: var(--acento); }
+.precio { color: var(--acento-claro); font-weight: 700; }
+.tarjeta-valoracion { margin: 0 0 .7rem; min-height: 1.4rem; }
+.tarjeta-acciones { display: flex; gap: .5rem; margin-top: auto; padding-top: .9rem; flex-wrap: wrap; }
+
+/* Chip de precio sobre la imagen (esquina superior derecha). */
+.precio-chip {
+    position: absolute; top: .7rem; right: .7rem; z-index: 2;
+    padding: .25rem .7rem; border-radius: 999px; font-weight: 700; font-size: .85rem; color: #fff;
+    background: rgba(10, 12, 26, .72); border: 1px solid rgba(255, 255, 255, .2);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+
+/* ---------- 3. IMAGEN DEL CONCIERTO ----------
+   Proporción fija 16:9. La <img> se recorta (object-fit: cover) para llenar
+   el contenedor sin deformarse. Si el concierto no tiene imagen, se ve un
+   degradado de color por género (clases genero-*) con un icono musical. */
+.concierto-visual {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: .8rem 1rem;
+    color: #fff;
+    background: linear-gradient(135deg, #2a2f5c, #10132a);
+}
+.visual-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.tarjeta-concierto:hover .visual-img { transform: scale(1.05); }
+/* Sombreado inferior para que la etiqueta de género se lea sobre cualquier imagen. */
+.con-imagen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 12, 26, .75), transparent 55%); pointer-events: none; }
+.visual-nota { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: .35; }
+.visual-genero {
+    position: relative; z-index: 1;
+    font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem;
+    background: rgba(10, 12, 26, .62); padding: .2rem .65rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18);
+}
+/* Degradados alternativos por género (cuando no hay imagen). */
+.genero-rock        { background: linear-gradient(135deg, #8a3a5c, #1c0f1c); }
+.genero-pop         { background: linear-gradient(135deg, #b0559a, #2a1034); }
+.genero-indie       { background: linear-gradient(135deg, #4a7f8f, #0f1d2c); }
+.genero-electronica { background: linear-gradient(135deg, #4e5fd0, #0c1034); }
+.genero-hiphop      { background: linear-gradient(135deg, #8a6aa8, #1a1430); }
+.genero-jazz        { background: linear-gradient(135deg, #a0607a, #1c1030); }
+.genero-clasica     { background: linear-gradient(135deg, #8e86c0, #1c1a3c); }
+.genero-reggaeton   { background: linear-gradient(135deg, #c0707a, #2a1230); }
+.genero-metal       { background: linear-gradient(135deg, #5a5a8a, #0a0a1a); }
+.genero-otros       { background: linear-gradient(135deg, #6a58b0, #141030); }
+
+/* ---------- 4. ETIQUETAS Y BARRA DE AFORO ---------- */
+.etiquetas { min-height: 1.5rem; margin-bottom: .35rem; display: flex; gap: .4rem; flex-wrap: wrap; }
+.etiqueta { display: inline-block; font-size: .7rem; font-weight: 700; padding: .12rem .6rem; border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; }
+.etiqueta-gris  { background: var(--superficie-3); color: var(--texto-suave); }
+.etiqueta-roja  { background: rgba(251, 113, 133, .15); color: var(--error); border: 1px solid rgba(251, 113, 133, .55); }
+.etiqueta-verde { background: rgba(52, 211, 153, .14); color: var(--exito); border: 1px solid rgba(52, 211, 153, .5); }
+
+.aforo small { color: var(--texto-suave); font-size: .8rem; }
+.barra { height: 7px; background: var(--superficie-3); border-radius: 999px; overflow: hidden; margin-bottom: .3rem; }
+.barra span { display: block; height: 100%; background: var(--exito); border-radius: 999px; transition: width .4s; }
+.barra-casi span  { background: var(--aviso); }
+.barra-llena span { background: var(--error); }
+
+/* ---------- 5. ESTADO VACÍO Y PAGINACIÓN ---------- */
+.vacio { text-align: center; padding: 3rem 1rem; background: var(--superficie); border: 1px dashed var(--borde); border-radius: var(--radio-grande); color: var(--texto-suave); }
+.paginacion { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem; margin-top: 2.2rem; }
+.paginacion a, .paginacion .pagina-actual, .paginacion .puntos {
+    min-width: 2.5rem; padding: .5rem .75rem; text-align: center; border-radius: 10px; border: 1px solid var(--borde);
+}
+.paginacion a { color: var(--texto); background: var(--superficie); }
+.paginacion a:hover { border-color: var(--acento); color: #fff; background: var(--superficie-2); text-decoration: none; }
+.paginacion .pagina-actual { background: var(--degradado); border-color: transparent; color: #fff; font-weight: 700; }
+.paginacion .puntos { border: none; color: var(--texto-suave); }
+
+/* ---------- 6. FICHA DE DETALLE ---------- */
+.detalle { background: var(--superficie); border: 1px solid var(--borde-suave); border-radius: 22px; overflow: hidden; box-shadow: var(--sombra); }
+.detalle .concierto-visual { aspect-ratio: 21 / 8; max-height: 380px; padding: 1.1rem 1.5rem; }
+.detalle .visual-nota svg { width: 84px; height: 84px; }
+.detalle-contenido { padding: 1.6rem 1.8rem 2.2rem; }
+.detalle h1 { margin-bottom: .1rem; }
+.detalle h2 { font-size: 1.1rem; margin-top: 1.8rem; color: var(--acento-claro); }
+.ficha { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.6rem; margin: 1.1rem 0 0; padding: 1rem 1.2rem; background: var(--fondo-2); border-radius: var(--radio); border: 1px solid var(--borde-suave); }
+.ficha dt { color: var(--texto-suave); }
+.ficha dd { margin: 0; }
+.descripcion { white-space: normal; overflow-wrap: anywhere; }
+.panel-gestion { margin-top: 2rem; padding: 1.2rem; border: 1px dashed rgba(155, 134, 243, .6); border-radius: var(--radio); background: var(--degradado-suave); }
+.panel-gestion h2 { margin-top: 0; }
+
+/* ---------- 7. FORMULARIO DE CONCIERTO ---------- */
+.formulario-ancho { max-width: 760px; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-grande); padding: 1.8rem; box-shadow: var(--sombra); }
+.campo-doble { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.formulario-botones { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: .5rem; }
+.formulario-botones form { margin: 0; }
+
+/* Subida de imagen */
+.campo-imagen { border: 1px dashed var(--borde); border-radius: var(--radio); padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+.campo-imagen legend { padding: 0 .4rem; font-weight: 600; font-size: .92rem; display: flex; align-items: center; gap: .4rem; }
+.imagen-actual { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+.imagen-actual img { width: 190px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1px solid var(--borde); }
+.campo-imagen input[type="file"] { padding: .55rem; cursor: pointer; }
+/* Botón "Seleccionar archivo" del input file con el estilo de la aplicación. */
+.campo-imagen input[type="file"]::file-selector-button {
+    margin-right: .8rem; padding: .45rem .9rem; border: 1px solid var(--borde); border-radius: 8px;
+    background: var(--superficie-2); color: var(--texto); font: inherit; font-weight: 600; cursor: pointer;
+    transition: border-color .15s, background .15s;
+}
+.campo-imagen input[type="file"]::file-selector-button:hover { border-color: var(--acento); background: var(--superficie-3); }
+
+/* ---------- 8. RESPONSIVE ---------- */
+@media (max-width: 900px) {
+    .filtros-principal { grid-template-columns: 1fr 1fr; }
+    .filtros-principal .filtro-ancho { grid-column: 1 / -1; }
+    .filtros-botones { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+    .campo-doble { grid-template-columns: 1fr; }
+    .filtros-principal { grid-template-columns: 1fr; }
+    .ficha { grid-template-columns: 1fr; gap: 0; }
+    .ficha dd { margin-bottom: .6rem; }
+    .detalle-contenido { padding: 1.2rem; }
+    .detalle .concierto-visual { aspect-ratio: 16 / 9; }
+    .formulario-ancho { padding: 1.2rem; }
+}

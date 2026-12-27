@@ -1,0 +1,161 @@
+/* =====================================================================
+   SOUNDSTAGE - Estilos de la portada y de los paneles (dashboards)
+   Se carga la última y reutiliza las variables de style.css.
+
+   Contenido:
+     1. Secciones comunes y cajas
+     2. Portada: hero, cifras, collage, géneros, pasos y llamada a la acción
+     3. Paneles: tarjetas de estadísticas y accesos rápidos
+     4. Listas compactas, ocupación y actividad reciente
+     5. Responsive
+   ===================================================================== */
+
+/* ---------- 1. SECCIONES COMUNES Y CAJAS ---------- */
+.seccion { margin-top: 2.6rem; }
+.seccion-cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; margin-bottom: 1.1rem; }
+.seccion-cabecera h2 { margin: 0; }
+.seccion-cabecera a { display: inline-flex; align-items: center; gap: .35rem; font-size: .92rem; font-weight: 600; }
+
+.caja { background: var(--superficie); border: 1px solid var(--borde-suave); border-radius: var(--radio-grande); padding: 1.3rem 1.4rem; box-shadow: var(--sombra); }
+.caja .seccion-cabecera { margin-bottom: .9rem; }
+.caja-ancha { margin-top: 1.5rem; }
+.paneles-dos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 1.5rem; align-items: start; }
+.nota-pie { margin: .6rem 0 0; }
+
+/* ---------- 2. PORTADA ---------- */
+.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 2.6rem 2.4rem;
+    border-radius: 26px;
+    border: 1px solid var(--borde);
+    overflow: hidden;
+    background:
+        radial-gradient(520px 340px at 0% 0%, rgba(126, 107, 224, .32), transparent 70%),
+        radial-gradient(520px 360px at 100% 100%, rgba(217, 106, 176, .24), transparent 70%),
+        var(--superficie);
+    box-shadow: var(--sombra);
+}
+.hero-etiqueta {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .3rem .85rem; border-radius: 999px; font-size: .82rem; font-weight: 600;
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); color: var(--acento-claro);
+    margin-bottom: 1rem;
+}
+.hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); font-weight: 900; line-height: 1.08; margin-bottom: 1rem; }
+.texto-degradado { background: var(--degradado); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.hero-subtitulo { color: #cfd3f0; font-size: 1.08rem; max-width: 520px; }
+.hero-botones { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.4rem 0 1.8rem; }
+.hero-cifras { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 1.6rem 2.2rem; }
+.hero-cifras strong { display: block; font-size: 1.9rem; line-height: 1; color: #fff; }
+.hero-cifras span { color: var(--texto-suave); font-size: .85rem; }
+
+/* Collage de 3 imágenes reales, ligeramente inclinadas (solo decoración). */
+.hero-collage { position: relative; min-height: 330px; }
+.hero-collage img {
+    position: absolute; width: 62%; aspect-ratio: 16 / 10; object-fit: cover;
+    border-radius: 16px; border: 3px solid rgba(255, 255, 255, .16); box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
+}
+.collage-1 { top: 0;   left: 0;   transform: rotate(-5deg); z-index: 1; }
+.collage-2 { top: 34%; right: 0;  transform: rotate(4deg);  z-index: 2; }
+.collage-3 { bottom: 0; left: 8%;  transform: rotate(-2deg); z-index: 3; }
+
+/* Chips de género */
+.chips-generos { display: flex; flex-wrap: wrap; gap: .6rem; }
+.chip {
+    padding: .5rem 1.1rem; border-radius: 999px; font-weight: 600; font-size: .92rem;
+    background: var(--superficie); border: 1px solid var(--borde); color: var(--texto);
+    transition: background .15s, border-color .15s, transform .15s;
+}
+.chip:hover { background: var(--degradado-suave); border-color: var(--acento); color: #fff; transform: translateY(-2px); }
+
+/* Cómo funciona */
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.paso { background: var(--superficie); border: 1px solid var(--borde-suave); border-radius: var(--radio-grande); padding: 1.5rem; }
+.paso p { color: var(--texto-suave); margin: 0; }
+.paso-icono {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 50px; height: 50px; border-radius: 14px; margin-bottom: .9rem;
+    background: var(--degradado-suave); border: 1px solid rgba(155, 134, 243, .4); color: var(--acento-claro);
+}
+
+/* Llamada a la acción */
+.banda-cta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+    margin-top: 3rem; padding: 1.8rem 2rem; border-radius: 22px;
+    background: var(--degradado); box-shadow: 0 16px 40px rgba(126, 107, 224, .3);
+}
+.banda-cta h2 { margin-bottom: .2rem; color: #fff; }
+.banda-cta p { margin: 0; color: rgba(255, 255, 255, .88); }
+.banda-cta .btn-primario { background: #fff; color: #4c3aa8; box-shadow: none; }
+.banda-cta .btn-primario:hover { color: #3a2a8a; filter: none; box-shadow: 0 8px 22px rgba(0, 0, 0, .25); }
+
+/* ---------- 3. PANELES: ESTADÍSTICAS Y ACCESOS RÁPIDOS ---------- */
+.estadisticas-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; }
+.stat {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--superficie); border: 1px solid var(--borde-suave); border-radius: var(--radio-grande);
+    padding: 1.1rem 1.2rem; box-shadow: var(--sombra);
+}
+.stat-icono {
+    flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--degradado-suave); border: 1px solid rgba(155, 134, 243, .4); color: var(--acento-claro);
+}
+.stat-estrella { color: var(--estrella); border-color: rgba(251, 191, 36, .4); background: rgba(251, 191, 36, .1); }
+.stat strong { display: block; font-size: 1.7rem; line-height: 1.1; }
+.stat span { color: var(--texto-suave); font-size: .85rem; }
+
+.accesos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.acceso {
+    display: flex; flex-direction: column; gap: .15rem; padding: 1.1rem 1.2rem;
+    background: var(--superficie); border: 1px solid var(--borde-suave); border-radius: var(--radio-grande);
+    color: var(--texto); transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.acceso .icono { color: var(--magenta-claro); margin-bottom: .5rem; width: 26px; height: 26px; }
+.acceso span { color: var(--texto-suave); font-size: .85rem; }
+.acceso:hover { transform: translateY(-3px); border-color: rgba(155, 134, 243, .6); box-shadow: var(--brillo); color: var(--texto); }
+
+/* ---------- 4. LISTAS COMPACTAS, OCUPACIÓN Y ACTIVIDAD ---------- */
+.lista-compacta { display: flex; flex-direction: column; gap: .8rem; }
+.fila-compacta { display: grid; grid-template-columns: 64px 1fr auto; gap: .9rem; align-items: center; }
+.mini { display: block; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; }
+.mini .concierto-visual { aspect-ratio: auto; height: 100%; padding: 0; }
+.mini .visual-genero { display: none; }
+.mini .visual-nota svg { width: 26px; height: 26px; }
+.fila-compacta-info h3 { margin: 0 0 .1rem; font-size: 1rem; }
+.fila-compacta-info h3 a { color: var(--texto); }
+.fila-compacta-info h3 a:hover { color: var(--acento-claro); }
+.fila-compacta-info p { margin: 0; }
+.fila-compacta-info .icono { color: var(--acento); }
+
+.lista-ocupacion { display: flex; flex-direction: column; gap: 1.2rem; }
+.ocupacion-barra { display: grid; grid-template-columns: 1fr auto; gap: .8rem; align-items: end; margin-top: .5rem; padding-left: calc(64px + .9rem); }
+.ocupacion-barra strong { font-size: 1.05rem; color: var(--acento-claro); }
+
+.actividad { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .9rem; }
+.actividad li { display: flex; gap: .8rem; align-items: flex-start; }
+.actividad-icono {
+    flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 10px; background: var(--degradado-suave); color: var(--acento-claro);
+}
+.actividad-estrella { background: rgba(251, 191, 36, .1); color: var(--estrella); }
+.actividad small { display: block; }
+.actividad-texto { margin: .25rem 0 0; color: var(--texto-suave); font-size: .9rem; overflow-wrap: anywhere; }
+
+/* ---------- 5. RESPONSIVE ---------- */
+@media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+    .hero-collage { display: none; }          /* en móvil se prioriza el texto */
+    .paneles-dos { grid-template-columns: 1fr; }
+    .pasos { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+    .fila-compacta { grid-template-columns: 56px 1fr; }
+    .mini { width: 56px; height: 56px; }
+    .fila-compacta-extra { grid-column: 2; }
+    .ocupacion-barra { padding-left: 0; }
+}
