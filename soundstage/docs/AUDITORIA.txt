@@ -1,0 +1,48 @@
+SOUNDSTAGE - INFORME DE AUDITORÍA TÉCNICA
+=========================================
+
+ALCANCE Y LÍMITES
+- No se dispuso del documento oficial de la rúbrica del Institut TIC. Se auditó
+  contra la lista de requisitos del enunciado del proyecto (autenticación, roles,
+  dashboards, CRUD de conciertos y valoraciones, búsqueda/filtro/orden,
+  header.php dinámico, error.php, validación, prepared statements, control de
+  acceso, organización en varios archivos y README.txt).
+- Las pruebas se ejecutaron con PHP 8.3, MariaDB 10.11 (con el modo SQL estricto
+  por defecto de MySQL 8, incluido ONLY_FULL_GROUP_BY) y Apache 2.4 con mod_php
+  sobre Linux, con el proyecto instalado en la subcarpeta /soundstage (igual que
+  XAMPP). Resultado final: 4 suites automáticas con 348 comprobaciones
+  correctas y 0 fallos (149 + 111 + 66 + 22), más un rastreo de 157 URL con
+  4 perfiles (visitante, consumidor y dos organizadores) sin ningún problema de
+  enlaces, imágenes, HTML, formularios sin CSRF ni errores PHP.
+
+PROBLEMAS ENCONTRADOS Y CORREGIDOS
+  1. INCORRECTO  Instalación en subcarpeta: BASE_URL fija ('') rompía la hoja de
+                 estilos y todos los enlaces (404) en htdocs/soundstage.
+                 -> config/config.php detecta la ruta base automáticamente.
+  2. INCORRECTO  database.sql y migracion_imagenes.sql se descargaban por URL.
+                 -> .htaccess en la raíz que deniega .sql, .bak, .log, .ini...
+  3. INCOMPLETO  uploads/conciertos/.htaccess: un nombre como shell.php.jpg pasaba
+                 el filtro y se ejecutaba con la configuración AddHandler típica
+                 de XAMPP (reproducido). -> regla que deniega cualquier nombre que
+                 contenga una extensión de PHP.
+  4. INCOMPLETO  Sin cabeceras de seguridad. -> X-Frame-Options, nosniff y
+                 Referrer-Policy en config/auth.php.
+  5. INCORRECTO  Se anunciaba compatibilidad con PHP 8.0 pero el tipo "never"
+                 exige 8.1. -> eliminado en funciones.php y auth.php.
+  6. INCOMPLETO  Estadísticas por concierto del organizador (faltaban ocupación %,
+                 ingresos estimados y media). -> inscripciones/listar.php.
+  7. PREVENTIVO  Subconsulta dentro de SUM() en las estadísticas del panel.
+                 -> dos consultas simples, portables entre MySQL y MariaDB.
+  8. INCOMPLETO  Faltaba README.txt. -> creado.
+
+NO VERIFICADO (requiere otro entorno)
+  MySQL 8 real; importación mediante la interfaz de phpMyAdmin; XAMPP/Laragon
+  sobre Windows (rutas con "\"); PHP 8.0, 8.1 y 8.2; aspecto visual y diseño
+  responsive en navegadores; accesibilidad; validación W3C; cookie con
+  atributo Secure (requiere HTTPS); Apache con AllowOverride None; servidor sin
+  la extensión gd; carga y rendimiento.
+
+LIMITACIONES CONOCIDAS (no exigidas por el enunciado)
+  Sin bloqueo por intentos fallidos de login, sin caducidad por inactividad, sin
+  Content-Security-Policy, sin recuperación de contraseña, roles de organizador
+  solo mediante SQL, ENTORNO='desarrollo' por defecto.

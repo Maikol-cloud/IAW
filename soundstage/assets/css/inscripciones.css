@@ -48,7 +48,7 @@
 .fila-acciones form { margin: 0; }
 
 /* ---------- Vista del organizador: estadísticas y tabla ---------- */
-.estadisticas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.2rem 0 1rem; }
+.estadisticas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 1.2rem 0 1rem; }
 .estadistica {
     background: var(--superficie);
     border: 1px solid var(--borde);

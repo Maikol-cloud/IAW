@@ -48,16 +48,68 @@ define('DB_PUERTO', 3306);
 define('DB_CHARSET', 'utf8mb4');
 
 // ---------------------------------------------------------------------
-// Ruta base de la aplicación
-// Con el host virtual de Laragon (http://soundstage.test) la aplicación
-// vive en la raíz del dominio, así que la ruta base es una cadena vacía.
-// Todos los enlaces se construirán como BASE_URL . '/pagina.php'
-// (la función url() de includes/funciones.php lo hace por nosotros).
+// Ruta base de la aplicación (BASE_URL)
 //
-// Si se usara http://localhost/soundstage/, bastaría con cambiarlo a
-// '/soundstage' y todos los enlaces seguirían funcionando.
+// Es la parte de la URL que va ANTES de /index.php. Depende de dónde esté la
+// carpeta del proyecto respecto a la raíz web de Apache:
+//
+//   htdocs\soundstage\        (XAMPP)   -> http://localhost/soundstage/   -> BASE_URL = '/soundstage'
+//   www\mi nombre\soundstage\ (Laragon) -> http://localhost/mi%20nombre/soundstage/
+//   www\soundstage\ con host virtual    -> http://soundstage.test/        -> BASE_URL = ''
+//
+// Se DETECTA AUTOMÁTICAMENTE comparando la ruta del proyecto con
+// DOCUMENT_ROOT, así que no hace falta editar nada al mover el proyecto.
+// Si por alguna configuración especial (alias de Apache, enlaces simbólicos)
+// la detección no acertase, escribe aquí la ruta a mano, p. ej. '/soundstage'
+// (sin barra final) en lugar de null.
 // ---------------------------------------------------------------------
-define('BASE_URL', '/Miguel%20Jared%20Giron%20Reyes/IAW/soundstage/');
+const BASE_URL_MANUAL = null;
+
+/**
+ * Calcula la ruta base (BASE_URL) comparando la carpeta del proyecto con la
+ * raíz web del servidor.
+ *
+ * - Normaliza las barras (en Windows son "\") y no distingue mayúsculas
+ *   (C:\XAMPP\htdocs es la misma ruta que c:\xampp\htdocs).
+ * - Codifica cada tramo para URL: un espacio en "mi nombre" pasa a "mi%20nombre".
+ * - Devuelve '' (sin prefijo) si el proyecto está en la raíz web o fuera de
+ *   ella (alias), o si no hay DOCUMENT_ROOT (ejecución por consola).
+ *
+ * Los parámetros solo existen para poder probar la función con rutas de
+ * ejemplo; en el uso normal se llama sin argumentos.
+ *
+ * @param string|null $raiz_web       Raíz web (por defecto DOCUMENT_ROOT).
+ * @param string|null $raiz_proyecto  Carpeta del proyecto (por defecto la carpeta padre de config/).
+ * @return string Ruta base sin barra final, p. ej. '/soundstage' o ''.
+ */
+function detectar_base_url(?string $raiz_web = null, ?string $raiz_proyecto = null): string
+{
+    // realpath() resuelve enlaces simbólicos y devuelve false si la ruta no existe.
+    $raiz_web      ??= (string) realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
+    $raiz_proyecto ??= (string) realpath(dirname(__DIR__));
+
+    if ($raiz_web === '' || $raiz_proyecto === '') {
+        return '';
+    }
+
+    $web      = rtrim(str_replace('\\', '/', $raiz_web), '/');
+    $proyecto = rtrim(str_replace('\\', '/', $raiz_proyecto), '/');
+
+    // El proyecto debe estar DENTRO de la raíz web (se exige la barra para no confundir
+    // "/var/www" con "/var/www2").
+    if (!str_starts_with(strtolower($proyecto . '/'), strtolower($web . '/'))) {
+        return '';
+    }
+
+    $relativa = substr($proyecto, strlen($web));       // p. ej. "/mi nombre/soundstage"
+    if ($relativa === '' || $relativa === false) {
+        return '';
+    }
+
+    return implode('/', array_map('rawurlencode', explode('/', $relativa)));
+}
+
+define('BASE_URL', BASE_URL_MANUAL ?? detectar_base_url());
 
 // ---------------------------------------------------------------------
 // Zona horaria

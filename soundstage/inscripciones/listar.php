@@ -50,6 +50,13 @@ if ($es_organizador) {
 
     $ocupadas = (int) $concierto['inscritos'];
     $libres = plazas_libres($concierto);
+
+    // Estadísticas del concierto, calculadas al momento (nada se guarda en la BD):
+    //  - ocupación: inscritos / aforo, en porcentaje;
+    //  - ingresos estimados: precio x inscritos (la aplicación no gestiona pagos);
+    //  - media: la calcula AVG() en obtener_concierto().
+    $ocupacion = (int) round($ocupadas / max(1, (int) $concierto['aforo']) * 100);
+    $ingresos = $ocupadas * (float) $concierto['precio'];
     $titulo_pagina = 'Inscritos · ' . $concierto['titulo'];
 } else {
     // ---------------- VISTA CONSUMIDOR ----------------
@@ -134,6 +141,16 @@ require __DIR__ . '/../includes/header.php';
         <div class="estadistica"><strong><?= (int) $concierto['aforo'] ?></strong><span>Aforo total</span></div>
         <div class="estadistica"><strong><?= $ocupadas ?></strong><span>Plazas ocupadas</span></div>
         <div class="estadistica"><strong><?= $libres ?></strong><span>Plazas disponibles</span></div>
+        <div class="estadistica"><strong><?= $ocupacion ?>%</strong><span>Ocupación</span></div>
+        <div class="estadistica"><strong><?= e(number_format($ingresos, 2, ',', '.')) ?> €</strong><span>Ingresos estimados</span></div>
+        <div class="estadistica">
+            <?php if ((int) $concierto['num_valoraciones'] === 0): ?>
+                <strong>–</strong><span>Sin valoraciones</span>
+            <?php else: ?>
+                <strong><?= e(formatear_media((float) $concierto['media_valoracion'])) ?></strong>
+                <span>Valoración media (<?= (int) $concierto['num_valoraciones'] ?>)</span>
+            <?php endif; ?>
+        </div>
     </section>
     <?php render_barra_aforo($concierto); ?>
 

@@ -32,6 +32,38 @@ const ROLES = [
 ];
 
 // =====================================================================
+// 0. CABECERAS DE SEGURIDAD HTTP
+// =====================================================================
+
+/**
+ * Envía cabeceras HTTP que endurecen la aplicación frente a ataques habituales.
+ * Se llama una vez al cargar este archivo (antes de cualquier salida HTML).
+ *
+ *  - X-Frame-Options: SAMEORIGIN  -> otra web no puede incrustar nuestras páginas
+ *    en un <iframe> (evita el "clickjacking": engañar al usuario para que pulse
+ *    botones ocultos como "Inscribirme" o "Eliminar").
+ *  - X-Content-Type-Options: nosniff -> el navegador respeta el tipo de contenido
+ *    declarado y no "adivina" que un archivo subido es un script.
+ *  - Referrer-Policy: same-origin -> las URL de la aplicación no se envían a
+ *    otros sitios cuando se sigue un enlace externo.
+ *
+ * (No se define Content-Security-Policy porque la interfaz usa pequeños
+ * atributos en línea, como los confirm() de los botones de borrar, y una política
+ * estricta los bloquearía.)
+ *
+ * @return void
+ */
+function enviar_cabeceras_seguridad(): void
+{
+    if (headers_sent()) {
+        return;
+    }
+    header('X-Frame-Options: SAMEORIGIN');
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: same-origin');
+}
+
+// =====================================================================
 // 1. SESIÓN
 // =====================================================================
 
@@ -193,9 +225,9 @@ function cerrar_sesion(): void
  * Redirige a error.php con el código indicado y detiene el script.
  *
  * @param int|string $codigo 400, 403, 404, 405, 500 o 'csrf'.
- * @return never
+ * @return void  No devuelve el control: termina el script con exit.
  */
-function ir_a_error($codigo): never
+function ir_a_error($codigo): void
 {
     redirigir('/error.php?codigo=' . urlencode((string) $codigo));
 }
@@ -405,5 +437,6 @@ function manejar_excepcion(Throwable $ex): void
 // Arranque: al incluir este archivo se inicia la sesión y se registra
 // el manejador de errores.
 // ---------------------------------------------------------------------
+enviar_cabeceras_seguridad();
 iniciar_sesion_segura();
 set_exception_handler('manejar_excepcion');

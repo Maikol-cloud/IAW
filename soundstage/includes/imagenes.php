@@ -88,10 +88,13 @@ function asegurar_directorio_imagenes(): bool
 
     $htaccess = $dir . '.htaccess';
     if (!is_file($htaccess)) {
+        // Mismas reglas que el .htaccess que se entrega (ver uploads/conciertos/.htaccess):
+        // solo imágenes, y nunca nombres que contengan una extensión de PHP.
         @file_put_contents($htaccess,
             "# Solo se sirven imagenes; cualquier otro archivo queda denegado.\n"
             . "Require all denied\n"
-            . "<FilesMatch \"\\.(jpe?g|png|webp)\$\">\n    Require all granted\n</FilesMatch>\n");
+            . "<FilesMatch \"\\.(jpe?g|png|webp)\$\">\n    Require all granted\n</FilesMatch>\n"
+            . "<FilesMatch \"(?i)\\.(php[0-9]*|phtml|phar|pht|phps)(\\.|\$)\">\n    Require all denied\n</FilesMatch>\n");
     }
 
     return is_writable($dir);

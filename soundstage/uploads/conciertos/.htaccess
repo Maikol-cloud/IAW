@@ -1,5 +1,25 @@
-# Solo se sirven imagenes; cualquier otro archivo queda denegado.
+# =====================================================================
+# SOUNDSTAGE - Carpeta de imágenes de conciertos
+#
+# Finalidad: que lo que haya aquí solo pueda servirse como IMAGEN y
+# nunca ejecutarse como código.
+#
+# 1) Se deniega el acceso a cualquier archivo...
+# 2) ...excepto a las imágenes (jpg, jpeg, png y webp).
+# 3) ...y aunque termine en .jpg, se deniega todo nombre que CONTENGA una
+#    extensión de PHP (shell.php.jpg). Algunas configuraciones de Apache
+#    (AddHandler) ejecutan un archivo si cualquiera de sus extensiones es .php.
+#    Esta regla va la ÚLTIMA porque, ante dos reglas que coinciden, Apache
+#    aplica la posterior.
+#
+# Además, la aplicación (includes/imagenes.php) solo guarda aquí archivos
+# con esas extensiones, con nombre aleatorio generado por el servidor y
+# re-codificados con GD. Si falta este archivo, la aplicación lo vuelve a crear.
+# =====================================================================
 Require all denied
 <FilesMatch "\.(jpe?g|png|webp)$">
     Require all granted
+</FilesMatch>
+<FilesMatch "(?i)\.(php[0-9]*|phtml|phar|pht|phps)(\.|$)">
+    Require all denied
 </FilesMatch>

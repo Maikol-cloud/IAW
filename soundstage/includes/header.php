@@ -19,7 +19,7 @@
  *   - Organizador: Conciertos, Mi panel, Mis conciertos, Crear concierto.
  *   Los usuarios con sesión ven además su nombre, email y rol, y el botón Salir.
  *
- * En pantallas pequeñas el menú se pliega con una casilla CSS.
+ * En pantallas pequeñas el menú se pliega con una casilla CSS (sin JavaScript).
  *
  * Nota: define las variables $usuario y $titulo_completo en el ámbito de la página.
  */
@@ -33,7 +33,7 @@ $titulo_completo = isset($titulo_pagina) ? $titulo_pagina . ' · ' . APP_NOMBRE 
 // ---------------------------------------------------------------------
 // Detección de la página actual para resaltar su enlace en el menú.
 // SCRIPT_NAME es la ruta del archivo PHP en ejecución (incluye la subcarpeta
-// del proyecto,  /Miguel/soundstage/conciertos/listar.php), por eso
+// del proyecto, p. ej. /mi-nombre/soundstage/conciertos/listar.php), por eso
 // se comparan los FINALES de la ruta y no la ruta completa.
 // ---------------------------------------------------------------------
 $script_actual = $_SERVER['SCRIPT_NAME'] ?? '';

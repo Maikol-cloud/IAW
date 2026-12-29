@@ -71,9 +71,9 @@ function url(string $ruta): string
  * datos o mostrar información privada) si no se corta aquí.
  *
  * @param string $ruta Ruta interna que empieza por "/".
- * @return never
+ * @return void  No devuelve el control: termina el script con exit.
  */
-function redirigir(string $ruta): never
+function redirigir(string $ruta): void
 {
     header('Location: ' . url($ruta));
     exit;

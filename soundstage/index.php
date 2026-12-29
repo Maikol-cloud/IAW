@@ -48,6 +48,7 @@ require __DIR__ . '/includes/header.php';
         <ul class="hero-cifras">
             <li><strong><?= (int) $estadisticas['proximos'] ?></strong><span>conciertos próximos</span></li>
             <li><strong><?= (int) $estadisticas['ciudades'] ?></strong><span>ciudades</span></li>
+            <li><strong><?= (int) $estadisticas['reservas'] ?></strong><span>plazas reservadas</span></li>
         </ul>
     </div>
 
@@ -95,7 +96,7 @@ require __DIR__ . '/includes/header.php';
     <div class="pasos">
         <article class="paso">
             <span class="paso-icono"><?= icono('buscar', 24) ?></span>
-            <h3>1. Descubre conciertos</h3>
+            <h3>1. Descubre</h3>
             <p>Filtra por ciudad, fecha, género y precio para encontrar el concierto perfecto.</p>
         </article>
         <article class="paso">

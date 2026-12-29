@@ -120,12 +120,21 @@ function obtener_estadisticas_organizador(int $id_organizador): array
     );
 
     // Ocupación de los conciertos PRÓXIMOS: plazas ocupadas frente al aforo total.
-    $ocu = consultar_fila(
-        'SELECT COALESCE(SUM(c.aforo), 0) AS aforo, COALESCE(SUM(' . SQL_INSCRITOS . '), 0) AS inscritos
+    // Son dos consultas simples (aforo total e inscripciones) en lugar de una
+    // subconsulta dentro de SUM(): es más fácil de entender y funciona igual en
+    // cualquier versión de MySQL o MariaDB.
+    $aforo_total = consultar_fila(
+        'SELECT COALESCE(SUM(aforo), 0) AS aforo FROM conciertos WHERE id_organizador = ? AND fecha_hora > ?',
+        'is', [$id_organizador, $ahora]
+    );
+    $inscritos_total = consultar_fila(
+        'SELECT COUNT(i.id_inscripcion) AS inscritos
            FROM conciertos c
+          INNER JOIN inscripciones i ON i.id_concierto = c.id_concierto
           WHERE c.id_organizador = ? AND c.fecha_hora > ?',
         'is', [$id_organizador, $ahora]
     );
+    $ocu = ['aforo' => $aforo_total['aforo'] ?? 0, 'inscritos' => $inscritos_total['inscritos'] ?? 0];
 
     // Media de todas las valoraciones recibidas por sus conciertos.
     $val = consultar_fila(

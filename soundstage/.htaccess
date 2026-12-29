@@ -1,0 +1,11 @@
+# =====================================================================
+# SOUNDSTAGE - Protección de la raiz del proyecto
+#
+# Impide descargar por URL archivos que no son páginas: el script de la base
+# de datos (con la estructura y los hashes de los usuarios de ejemplo),
+# copias de seguridad, registros y archivos de configuración.
+# Sintaxis de Apache 2.4 (la de XAMPP y Laragon).
+# =====================================================================
+<FilesMatch "\.(sql|bak|log|ini|sh|dist)$">
+    Require all denied
+</FilesMatch>
